@@ -83,6 +83,19 @@ class Library(unittest.TestCase):
             m.scan()
         self.assertEqual(dict(m.connect().execute('select path, state from track').fetchall()), {'/Band/Two/2.flac': 'ok', '/Band/Two/3.flac': 'new'})
 
+    def test_ffmpeg_installed_later(self):
+        os.makedirs(m.MUSIC)
+        with open(m.MUSIC + '/song.wav', 'w') as f:
+            f.write('sound')
+        state = lambda: m.connect().execute('select state, note from track').fetchone()[:]
+        which = m.shutil.which
+        with mock.patch('shutil.which', lambda x: None if x == 'ffmpeg' else which(x)):
+            m.scan()
+            self.assertEqual(state(), ('unsure', 'needs ffmpeg'))
+        with mock.patch('shutil.which', lambda x: '/bin/' + x), mock.patch('damage.test', return_value=('ok', '')):
+            m.scan()
+        self.assertEqual(state(), ('ok', ''))
+
     def test_stops_when_too_much_would_move_or_the_folder_is_gone(self):
         for i in range(25):
             self.save(f'/Band/Bad/{i}.flac', tune(i, 10), 'Bad', f'Song {i}', i, cut=True)

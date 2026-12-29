@@ -171,6 +171,8 @@ def scan(hours=None, force=None):
         sys.exit('only %d of %d files are visible: nothing done. Is the drive with the music connected? If you removed them yourself: "scan force".' % (len(found), len(known)))
     forget(c, [p for p in known if found.get(p) != known[p]])
     fresh = [p for p in found if known.get(p) != found[p]]
+    if shutil.which('ffmpeg'):          # perhaps installed since the last scan: what needed it is tested again
+        c.execute("update track set state = 'new' where note in ('needs ffmpeg', 'single wrong bytes not tested')")
     store(c, 'insert into track values(%s)' % ','.join('?' * 13), ((p, *found[p], *r.values(), 'new', '') for p, r in run(lambda p: read_tags(MUSIC + p), fresh, workers=max(8, 2 * WORKERS))), 'reading tags', len(fresh))
     pairs = list(suspects(c))
     store(c, 'insert or replace into pair values(?, ?, ?, ?)', ((*p, *s) for p, s in run(lambda p: likeness(pcm(MUSIC + p[0]), pcm(MUSIC + p[1])), pairs, until)), 'comparing pairs', len(pairs))

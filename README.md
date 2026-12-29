@@ -74,7 +74,7 @@ Arch:
 sudo pacman -S git nano flac sox mpg123 python-mutagen python-numpy
 ```
 
-`ffmpeg` is optional. With it, M4A files are tested more thoroughly, and WAV, AAC and WMA are tested at all.
+`ffmpeg` is optional (the package is called `ffmpeg-free` on Fedora). With it, M4A files are tested more thoroughly, and WAV, AAC and WMA are tested at all. If you install it later, the next scan tests those files again.
 
 ### 2. Download Sidetrack
 
@@ -118,7 +118,7 @@ set_aside = ~/Music-set-aside
 ```
 
 - `music` is the folder with your songs. `~` means your home folder. A folder on another drive looks more like `/media/anna/MyDrive/Music`. In most terminals you can drag the folder from your file manager into the window, and that types its path.
-- `set_aside` is where damaged and duplicate songs go. Sidetrack creates this folder. It must be on the same drive as the music, but not inside the music folder.
+- `set_aside` is where damaged and duplicate songs go. Sidetrack creates this folder. It must be on the same drive as the music, but not inside the music folder. For the drive above, that would be `/media/anna/MyDrive/Music-set-aside`.
 
 Press Ctrl+O and Enter to save, then Ctrl+X to leave.
 
@@ -223,7 +223,7 @@ Sidetrack works without Sockseek, and the two projects are independent of each o
 - the same song on two different albums, such as an album and a greatest-hits collection
 - live, acoustic, instrumental, remix, mono, stereo, clean and explicit versions
 - songs that an album lists twice on purpose
-- files it can't judge (they are listed as "undecided" in the report)
+- files it can't judge, mostly because `ffmpeg` isn't installed (they are listed as "undecided" in the report)
 - links, hidden folders and trash folders
 
 It also stops by itself when more than 1% of your library would move, or when many songs are suddenly gone because a drive isn't connected.
@@ -237,7 +237,7 @@ It also stops by itself when more than 1% of your library would move, or when ma
 
 ## Reference
 
-Sidetrack needs Linux or macOS, Python 3.9 or newer, the programs `flac`, `sox` and `mpg123`, and the Python packages `mutagen` and `numpy`. `ffmpeg` is optional.
+Sidetrack needs Linux or macOS, Python 3.9 or newer, the programs `flac`, `sox` and `mpg123`, and the Python packages `mutagen` and `numpy`. `ffmpeg` is optional. It doesn't run on Windows. WSL, the Linux inside Windows, should work, but nobody has tested that yet.
 
 It tests FLAC, MP3, Ogg Vorbis, Opus and M4A, and with `ffmpeg` also WAV, AAC and WMA.
 

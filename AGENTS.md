@@ -33,7 +33,7 @@ What people often misread:
 - Songs are compared in several threads while others start programs, so avoid `@` and `np.dot` there: on Python 3.9 numpy's own threads then hang.
 - Every file leaves the library through `put()` in `sidetrack.py`, which writes to `moved.tsv` before it moves the file. Keep that order.
 - A test in `damage.py` returns `ok`, `damaged` or `unsure`. A program that was killed or a file that couldn't be read raises `OSError`, and the file is tested again next time.
-- Results are kept in `library.db`. After a change in `damage.py`, old files keep their old result until you run `sqlite3 library.db "update track set state = 'new'"`. After a change in `likeness.py`, run `sqlite3 library.db "delete from pair"`.
+- Results are kept in `library.db`. After a change in `damage.py`, old files keep their old result until you run `sqlite3 library.db "update track set state = 'new'"`. After a change in `likeness.py`, run `sqlite3 library.db "delete from pair"`. Then scan again.
 - The thresholds (.60, .86, .90, .97) come from measured pairs of real recordings. A new value needs a new measurement with `benchmark/bench.py`.
 - The numbers in `README.md`, `docs/comparison.md` and `docs/img/comparison.svg` belong together. Change them in one go, and keep each chart sorted with the best result on top.
 - Comments say why, in one line. Text for users is plain English without jargon.
