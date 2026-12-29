@@ -1,0 +1,8 @@
+settings.ini
+library.db*
+refetch.json*
+nightly.log
+*.lock
+data/
+__pycache__/
+.venv/

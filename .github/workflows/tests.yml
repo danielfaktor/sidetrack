@@ -1,0 +1,38 @@
+# The tests on every system that the README names, and on the oldest Python that is supported
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    name: ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu:latest
+            install: apt-get update && apt-get install -y flac sox mpg123 python3-mutagen python3-numpy
+          - image: debian:stable-slim
+            install: apt-get update && apt-get install -y flac sox mpg123 python3-mutagen python3-numpy
+          - image: fedora:latest
+            install: dnf install -y flac sox mpg123 python3-mutagen python3-numpy
+          - image: archlinux:latest
+            install: pacman -Syu --noconfirm flac sox mpg123 python-mutagen python-numpy
+          - image: python:3.9-slim
+            install: apt-get update && apt-get install -y flac sox mpg123 && pip install mutagen numpy
+    steps:
+      - run: ${{ matrix.install }}
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -s tests
+  mac:
+    name: macOS
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - run: brew install flac sox mpg123
+      - uses: actions/checkout@v7
+      - run: python3 -m venv .venv && .venv/bin/pip install mutagen numpy
+      - run: .venv/bin/python -m unittest discover -s tests
