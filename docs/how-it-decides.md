@@ -64,7 +64,7 @@ The first rule that makes a difference decides:
 - **Nothing is deleted.** Files are moved to the set-aside folder. Every move is written to `moved.tsv` before it happens.
 - **`undo` puts songs back**, and they are never moved again.
 - **A move of more than 1% of the library (and more than 20 files) is refused.** You have to look at the report and say `move force`.
-- **If more than 10% of the known files (and more than 20) are suddenly gone, nothing happens.** The drive with the music is probably not connected. If you removed them yourself, say `scan force`.
+- **If more than 10% of the known files (and more than 20) are suddenly gone, nothing happens.** The drive with the music is probably not connected. If you have just changed many files, wait 10 minutes and scan again. If you deleted them yourself, say `scan force`.
 - **Links, hidden folders and trash folders are skipped.** A link is not a second copy, and nothing in the trash should count as the copy that stays.
 - **A file is left alone for 10 minutes after its last change**, because a download may still be writing to it.
 - **A file that changed since its test is not moved.** It is tested again first.

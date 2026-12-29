@@ -22,6 +22,7 @@ Change the library only through `move` and `undo`. They keep the log that makes 
 What people often misread:
 
 - A scan of brand-new files finds `0 files`. They count once they've been left alone for 10 minutes.
+- `only ... of ... files are visible` right after someone changed the tags of many songs is the same 10-minute rule. Wait and scan again. `scan force` would throw away the results of those songs.
 - `undecided` is not damaged. It mostly means that ffmpeg isn't installed.
 - A song on two different albums stays twice, on purpose.
 - Files that were put back with `undo` are never moved again.

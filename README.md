@@ -186,7 +186,7 @@ To update Sidetrack, type `git pull` in its folder. To remove it, delete that fo
 | `The music folder in settings.ini does not exist` | Check the path in step 3. Capital letters count. |
 | `0 files` after a scan | There are no songs in that folder, or they are too new. Files are skipped until they've been left alone for 10 minutes. |
 | `... files would move, over 1% of the library` | Read the report. If it's right, type `./sidetrack.py move force`. |
-| `only ... of ... files are visible` | The drive with your music isn't connected. If you deleted the songs yourself, type `./sidetrack.py scan force`. |
+| `only ... of ... files are visible` | The drive with your music isn't connected, or you have just changed many songs (new tags, for example). Then wait 10 minutes and scan again. If you deleted the songs yourself, type `./sidetrack.py scan force`. |
 | `The set-aside folder must be on the same drive` | Choose a `set_aside` folder on the drive with your music. |
 | `not moved: ... Permission denied` | Your user isn't allowed to change these files. |
 

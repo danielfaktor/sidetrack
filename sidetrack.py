@@ -168,7 +168,7 @@ def scan(hours=None, force=None):
     until, c, found = time.time() + float(hours) * 3600 if hours else None, connect(), walk()
     known = {r['path']: (r['size'], r['mtime']) for r in c.execute('select path, size, mtime from track')}
     if len(known) - len(found) > max(20, len(known) / 10) and not force:
-        sys.exit('only %d of %d files are visible: nothing done. Is the drive with the music connected? If you removed them yourself: "scan force".' % (len(found), len(known)))
+        sys.exit('only %d of %d files are visible: nothing done. Is the drive with the music connected? If you have just changed many files, wait 10 minutes and scan again. If you deleted them yourself: "scan force".' % (len(found), len(known)))
     forget(c, [p for p in known if found.get(p) != known[p]])
     fresh = [p for p in found if known.get(p) != found[p]]
     if shutil.which('ffmpeg'):          # perhaps installed since the last scan: what needed it is tested again
